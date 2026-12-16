@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EnergyVolatility.Domain\EnergyVolatility.Domain.csproj" />
+    <ProjectReference Include="..\EnergyVolatility.Pricing\EnergyVolatility.Pricing.csproj" />
+    <ProjectReference Include="..\EnergyVolatility.Infrastructure\EnergyVolatility.Infrastructure.csproj" />
+    <ProjectReference Include="..\EnergyVolatility.Calibration\EnergyVolatility.Calibration.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

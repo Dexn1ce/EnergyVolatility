@@ -1,0 +1,74 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+**/publish/
+artifacts/
+
+# Test artifacts
+**/TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+
+# IDE configuration
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Local.json
+appsettings.Development.json
+
+# Downloaded market data
+/data/*
+!/data/options/
+!/data/rates/
+/data/options/*
+/data/rates/*
+!/data/options/.gitkeep
+!/data/rates/.gitkeep
+
+# Database backups
+/backups/
+*.dump
+*.backup
+*.bak
+*.bak.*
+*.sql.gz
+pgdata/
+postgres-data/
+
+# Local development outputs
+/output.txt
+/output2.txt
+/project.txt
+
+# Python artifacts
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# JavaScript dependencies
+node_modules/
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+
+# NuGet package cache
+*.nupkg
+*.snupkg
+.nuget/packages/

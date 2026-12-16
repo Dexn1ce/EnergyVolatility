@@ -1,0 +1,23 @@
+.git
+.github
+**/bin
+**/obj
+**/TestResults
+.vs
+.vscode
+.idea
+**/.DS_Store
+backups
+**/*.dump
+**/*.bak
+**/*.bak.*
+**/*.log
+.env
+.env.*
+node_modules
+output.txt
+output2.txt
+project.txt
+
+# Local market data
+data/

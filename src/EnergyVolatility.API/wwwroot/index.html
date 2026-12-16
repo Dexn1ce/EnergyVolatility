@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Energy Volatility Analytics</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+    <script src="/js/plotly.min.js"></script>
+</head>
+
+<body>
+
+<main class="dashboard">
+
+    <header>
+        <div class="eyebrow">
+            QUANTITATIVE RESEARCH
+        </div>
+
+        <h1>Energy Volatility Analytics</h1>
+
+        <p>
+            Equity Options | Implied Volatility |
+            QLNet BlackVarianceSurface
+        </p>
+    </header>
+
+    <section class="controls">
+
+        <div class="control">
+            <label for="ticker">Underlying</label>
+
+            <select id="ticker">
+                <option value="COP">COP</option>
+                <option value="CVX">CVX</option>
+                <option value="MPC">MPC</option>
+                <option value="PSX">PSX</option>
+                <option value="VLO">VLO</option>
+                <option value="WMB">WMB</option>
+                <option value="XOM" selected>XOM</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="collection">Market collection</label>
+
+            <input id="collection"
+                   value="20261210T062525Z">
+        </div>
+
+        <button id="loadSurface">
+            Load Surface
+        </button>
+
+    </section>
+
+    <div id="status" role="status">
+        Initializing dashboard...
+    </div>
+
+    <section class="metrics">
+
+        <article class="metric">
+            <span>Spot Price</span>
+            <strong id="spotPrice">—</strong>
+        </article>
+
+        <article class="metric">
+            <span>Available Quotes</span>
+            <strong id="availableQuotes">—</strong>
+        </article>
+
+        <article class="metric">
+            <span>Maturities</span>
+            <strong id="maturityCount">—</strong>
+        </article>
+
+        <article class="metric">
+            <span>Surface Points</span>
+            <strong id="pointCount">—</strong>
+        </article>
+
+        <article class="metric">
+            <span>Minimum IV</span>
+            <strong id="minimumIV">—</strong>
+        </article>
+
+        <article class="metric">
+            <span>Maximum IV</span>
+            <strong id="maximumIV">—</strong>
+        </article>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <h2>Implied Volatility Surface</h2>
+
+            <span>3D Interactive View</span>
+        </div>
+
+        <div id="surfaceChart"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <h2>Volatility Smile</h2>
+
+            <div>
+                <label for="expiration">
+                    Expiration
+                </label>
+
+                <select id="expiration" disabled></select>
+            </div>
+        </div>
+
+        <div id="smileChart"></div>
+
+    </section>
+
+    <section class="panel diagnostics">
+
+        <h2>Surface Diagnostics</h2>
+
+        <div class="diagnostic-row">
+            <span>Reference Date</span>
+            <strong id="referenceDate">—</strong>
+        </div>
+
+        <div class="diagnostic-row">
+            <span>Interpolation Method</span>
+            <strong id="interpolationMethod">—</strong>
+        </div>
+
+        <div class="diagnostic-row">
+            <span>Strike Range</span>
+            <strong id="strikeRange">—</strong>
+        </div>
+
+        <div class="diagnostic-row">
+            <span>Original Matrix Nodes</span>
+            <strong id="matrixNodes">—</strong>
+        </div>
+
+        <div class="diagnostic-row">
+            <span>Interpolated Matrix Nodes</span>
+            <strong id="interpolatedNodes">—</strong>
+        </div>
+
+        <div class="diagnostic-row">
+            <span>Decreasing Variance Intervals</span>
+            <strong id="varianceDiagnostics">—</strong>
+        </div>
+
+        <p class="disclaimer">
+            Diagnostic volatility surface.
+            Arbitrage-free calibration has not been enforced.
+        </p>
+
+    </section>
+
+    <footer>
+        Black–Scholes | QLNet | PostgreSQL | ASP.NET Core
+    </footer>
+
+</main>
+
+<script src="/js/dashboard.js"></script>
+
+</body>
+</html>
