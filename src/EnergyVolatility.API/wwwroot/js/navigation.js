@@ -2,7 +2,8 @@
     "use strict";
     const root = document.querySelector("main.dashboard");
     if (!root) return;
-    const currentPage = document.body.dataset.page === "overview" ? "overview" : "surface";
+    const currentPage = ["overview", "surface", "market-data"].includes(document.body.dataset.page)
+        ? document.body.dataset.page : "surface";
     const defaults = {ticker: "XOM", collection: "20261210T062525Z"};
     const query = new URLSearchParams(window.location.search);
     const selector = document.getElementById("ticker");
@@ -26,7 +27,7 @@
         <a data-page="overview" href="/pages/overview.html">Market Overview</a>
         <a data-page="surface" href="/index.html">Volatility Surface</a>
         <div class="app-nav-group">Next dashboards</div>
-        <span class="app-nav-disabled">Market Data Explorer</span>
+        <a data-page="market-data" href="/pages/market-data.html">Market Data Explorer</a>
         <span class="app-nav-disabled">Data Quality</span>
         <span class="app-nav-disabled">IV Analytics</span>
         <span class="app-nav-disabled">Volatility Smile</span>

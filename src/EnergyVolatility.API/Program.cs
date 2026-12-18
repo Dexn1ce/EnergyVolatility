@@ -668,6 +668,111 @@ app.MapGet(
     return Results.Ok(result);
 });
 
+
+// Phase 11.2 - raw option market-data explorer. No IV recalculation or writes.
+app.MapGet("/api/market-data/quotes/{collectionId}/{ticker}", async (
+    string collectionId,
+    string ticker,
+    VolatilityDbContext db,
+    CancellationToken ct) =>
+{
+    ticker = ticker.Trim().ToUpperInvariant();
+    collectionId = collectionId.Trim();
+
+    var quotes = await db.OptionQuotes
+        .AsNoTracking()
+        .Where(q => q.MarketSnapshot.CollectionId == collectionId &&
+                    q.OptionContract.Underlying.Symbol == ticker)
+        .OrderBy(q => q.OptionContract.ExpirationDate)
+        .ThenBy(q => q.OptionContract.StrikePrice)
+        .ThenBy(q => q.OptionContract.OptionType)
+        .ThenBy(q => q.Id)
+        .Select(q => new
+        {
+            q.Id,
+            q.MarketSnapshotId,
+            q.OptionContract.ContractSymbol,
+            q.OptionContract.ExpirationDate,
+            q.OptionContract.OptionType,
+            q.OptionContract.StrikePrice,
+            q.MarketSnapshot.ObservationTimestamp,
+            SpotPrice = q.MarketSnapshot.UnderlyingPrice,
+            q.BidPrice,
+            q.AskPrice,
+            q.LastPrice,
+            q.Volume,
+            q.OpenInterest,
+            // This IV is sourced from the market-data vendor, not our solver.
+            VendorImpliedVolatility = q.MarketImpliedVolatility
+        })
+        .ToListAsync(ct);
+
+    if (quotes.Count == 0)
+        return Results.NotFound(new { Error = "No raw option quotes found.", collectionId, ticker });
+
+    return Results.Ok(new
+    {
+        CollectionId = collectionId,
+        Ticker = ticker,
+        QuoteCount = quotes.Count,
+        ExpirationCount = quotes.Select(q => q.ExpirationDate).Distinct().Count(),
+        ExpirationDates = quotes.Select(q => q.ExpirationDate).Distinct().OrderBy(x => x).ToArray(),
+        SnapshotCount = quotes.Select(q => q.MarketSnapshotId).Distinct().Count(),
+        ReferenceTimestamp = quotes.Min(q => q.ObservationTimestamp),
+        Quotes = quotes
+    });
+});
+
+// Select the most recent Treasury par-yield curve available as of the
+// chosen collection's earliest market observation; never use a future curve.
+app.MapGet("/api/market-data/treasury/{collectionId}/{ticker}", async (
+    string collectionId,
+    string ticker,
+    VolatilityDbContext db,
+    CancellationToken ct) =>
+{
+    ticker = ticker.Trim().ToUpperInvariant();
+    collectionId = collectionId.Trim();
+    var snapshotDate = await db.MarketSnapshots
+        .AsNoTracking()
+        .Where(s => s.CollectionId == collectionId && s.Underlying.Symbol == ticker)
+        .OrderBy(s => s.ObservationTimestamp)
+        .Select(s => (DateTime?)s.ObservationTimestamp)
+        .FirstOrDefaultAsync(ct);
+
+    if (snapshotDate is null)
+        return Results.NotFound(new { Error = "Collection or ticker not found." });
+
+    var asOfDate = DateOnly.FromDateTime(snapshotDate.Value);
+    var curve = await db.RateCurves
+        .AsNoTracking()
+        .Where(c => c.Currency == "USD" && c.CurveType == "TreasuryParYield" && c.CurveDate <= asOfDate)
+        .OrderByDescending(c => c.CurveDate)
+        .Select(c => new { c.Id, c.CurveDate, c.Currency, c.CurveType })
+        .FirstOrDefaultAsync(ct);
+
+    if (curve is null)
+        return Results.NotFound(new { Error = "No Treasury curve on or before the collection date." });
+
+    var points = await db.RatePoints
+        .AsNoTracking()
+        .Where(p => p.RateCurveId == curve.Id)
+        .OrderBy(p => p.TenorInYears)
+        .Select(p => new { p.Tenor, p.TenorInYears, p.InterestRate })
+        .ToListAsync(ct);
+
+    return Results.Ok(new
+    {
+        CollectionId = collectionId,
+        Ticker = ticker,
+        ObservationDate = asOfDate,
+        curve.CurveDate,
+        curve.Currency,
+        curve.CurveType,
+        Points = points
+    });
+});
+
 app.Run();
 
 public partial class Program { }

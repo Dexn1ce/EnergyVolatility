@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Data Explorer | EnergyVolatility</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <script src="/js/plotly.min.js"></script>
+</head>
+<body data-page="market-data">
+<main class="dashboard">
+  <header>
+    <div class="eyebrow">QUANTITATIVE RESEARCH / MARKET DATA</div>
+    <h1>Market Data Explorer</h1>
+    <p>Original option chain quotes, liquidity, strike coverage and historical Treasury curves.</p>
+  </header>
+  <section class="controls" aria-label="Market collection filters">
+    <div class="control"><label for="ticker">Underlying</label>
+      <select id="ticker"><option>COP</option><option>CVX</option><option>MPC</option><option>PSX</option><option>VLO</option><option>WMB</option><option selected>XOM</option></select>
+    </div>
+    <div class="control"><label for="collection">Market collection</label>
+      <input id="collection" value="20261210T062525Z">
+    </div>
+    <button id="refreshMarket" type="button">Load market data</button>
+  </section>
+  <div id="status" role="status" aria-live="polite">Loading raw option quotes...</div>
+
+  <section class="metrics" aria-label="Raw market-data summary">
+    <article class="metric"><span>Raw quotes</span><strong id="rawCount">—</strong></article>
+    <article class="metric"><span>Expirations</span><strong id="expirationCount">—</strong></article>
+    <article class="metric"><span>Valid bid/ask pairs</span><strong id="validBidAsk">—</strong></article>
+    <article class="metric"><span>Reported open interest</span><strong id="totalOI">—</strong></article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading"><h2>Option Chain</h2><span>Raw quote snapshot — filterable</span></div>
+    <div class="market-toolbar">
+      <div><label for="expirationFilter">Expiration</label><select id="expirationFilter"><option value="">All expirations</option></select></div>
+      <div><label for="typeFilter">Option type</label><select id="typeFilter"><option value="">Calls and puts</option><option value="call">Calls</option><option value="put">Puts</option></select></div>
+      <div><label for="contractSearch">Contract or strike</label><input id="contractSearch" placeholder="Search contract / strike"></div>
+      <div><label for="validOnly">Quote quality</label><select id="validOnly"><option value="">All quotes</option><option value="valid">Valid bid/ask pair</option><option value="invalid">Other quotes</option></select></div>
+    </div>
+    <div class="market-table-scroll"><table class="market-table" aria-label="Option chain">
+      <thead><tr><th>Contract</th><th>Expiration</th><th>Type</th><th>Strike</th><th>Spot</th><th>Bid</th><th>Ask</th><th>Last</th><th>Spread %</th><th>Volume</th><th>Open interest</th><th>Vendor IV %</th></tr></thead>
+      <tbody id="chainBody"></tbody>
+    </table></div>
+    <div class="market-pagination">
+      <span id="chainSummary" class="market-mini-status">No data loaded</span>
+      <div><button id="previousPage" type="button">Previous</button> <span id="pageLabel">1 / 1</span> <button id="nextPage" type="button">Next</button></div>
+    </div>
+    <p class="disclaimer">Vendor IV is the value supplied in the original Yahoo Finance dataset, not the implied volatility calculated by our Black–Scholes solver. Raw quotes can be stale, crossed, zero-bid, or otherwise unsuitable for calibration.</p>
+  </section>
+
+  <div class="market-chart-grid">
+    <section class="panel"><h2>Quotes by expiration</h2><div id="expiryChart" class="market-chart"></div></section>
+    <section class="panel"><h2>Relative bid-ask spreads</h2><div id="spreadChart" class="market-chart"></div></section>
+    <section class="panel"><h2>Volume and open interest by expiration</h2><div id="activityChart" class="market-chart"></div></section>
+    <section class="panel"><h2>Strike coverage</h2><div id="coverageChart" class="market-chart"></div></section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-heading"><h2>U.S. Treasury par-yield curve</h2><span id="curveCaption">Historical curve</span></div>
+    <div id="treasuryChart" class="market-chart-wide"></div>
+    <p class="disclaimer">Displays the most recent Treasury par-yield curve on or before the selected collection's earliest quote timestamp. It is a market-data reference, not a bootstrapped zero-coupon discount curve.</p>
+  </section>
+  <footer>Yahoo Finance snapshots | U.S. Treasury | PostgreSQL | ASP.NET Core</footer>
+</main>
+<script src="/js/navigation.js"></script>
+<script src="/js/market-data.js"></script>
+</body>
+</html>
