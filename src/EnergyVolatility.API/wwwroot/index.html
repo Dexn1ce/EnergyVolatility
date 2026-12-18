@@ -54,8 +54,16 @@
                    value="20261210T062525Z">
         </div>
 
-        <button id="loadSurface">
-            Load Surface
+        
+    <div class="control">
+        <label for="visualizationMode">Visualization</label>
+        <select id="visualizationMode">
+            <option value="surface" selected>Volatility Surface</option>
+            <option value="scatter">Market Observations (3D)</option>
+        </select>
+    </div>
+    <button id="loadSurface">
+            Load Visualization
         </button>
 
     </section>
@@ -82,7 +90,7 @@
         </article>
 
         <article class="metric">
-            <span>Surface Points</span>
+            <span id="pointCountLabel">Surface Points</span>
             <strong id="pointCount">—</strong>
         </article>
 
@@ -101,7 +109,7 @@
     <section class="panel">
 
         <div class="panel-heading">
-            <h2>Implied Volatility Surface</h2>
+            <h2 id="visualizationTitle">Implied Volatility Surface</h2>
 
             <span>3D Interactive View</span>
         </div>
@@ -113,7 +121,7 @@
     <section class="panel">
 
         <div class="panel-heading">
-            <h2>Volatility Smile</h2>
+            <h2 id="smileTitle">Volatility Smile</h2>
 
             <div>
                 <label for="expiration">
@@ -130,7 +138,7 @@
 
     <section class="panel diagnostics">
 
-        <h2>Surface Diagnostics</h2>
+        <h2 id="diagnosticsTitle">Surface Diagnostics</h2>
 
         <div class="diagnostic-row">
             <span>Reference Date</span>
@@ -162,7 +170,7 @@
             <strong id="varianceDiagnostics">—</strong>
         </div>
 
-        <p class="disclaimer">
+        <p class="disclaimer" id="diagnosticDisclaimer">
             Diagnostic volatility surface.
             Arbitrage-free calibration has not been enforced.
         </p>
