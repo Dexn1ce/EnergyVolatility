@@ -1,0 +1,41 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.app-sidebar {
+  background: #101827;
+  border-right: 1px solid #263448;
+  padding: 26px 14px;
+}
+.app-brand { display: grid; gap: 6px; padding: 10px 12px 26px; }
+.app-brand strong { font-size: 18px; letter-spacing: -.3px; }
+.app-brand small { color: #94a3b8; font-size: 11px; }
+.app-nav { display: grid; gap: 5px; }
+.app-nav a, .app-nav-disabled {
+  display: block;
+  border-radius: 7px;
+  padding: 12px;
+  color: #cbd5e1;
+  font-size: 13px;
+  text-decoration: none;
+}
+.app-nav a:hover { background: #1e293b; }
+.app-nav a[aria-current="page"] { background: #243b59; color: #93c5fd; font-weight: bold; }
+.app-nav-group { color: #94a3b8; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin: 22px 12px 4px; }
+.app-nav-disabled { color: #64748b; cursor: not-allowed; }
+.app-shell .dashboard { width: 100%; min-width: 0; margin: 0 auto; }
+#overviewChart { height: 420px; width: 100%; }
+.overview-table-scroll { overflow-x: auto; }
+.overview-table { border-collapse: collapse; width: 100%; min-width: 640px; }
+.overview-table th, .overview-table td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #263448; font-size: 13px; }
+.overview-table th { color: #94a3b8; font-weight: 500; }
+.overview-table tbody tr:hover { background: #1a2638; }
+.overview-table a { color: #93c5fd; }
+@media (max-width: 900px) {
+  .app-shell { display: block; }
+  .app-sidebar { padding: 10px 12px; border-right: 0; border-bottom: 1px solid #263448; }
+  .app-brand { padding: 8px 12px; }
+  .app-nav { display: flex; flex-wrap: wrap; }
+  .app-nav-group, .app-nav-disabled { display: none; }
+}
