@@ -2,7 +2,7 @@
     "use strict";
     const root = document.querySelector("main.dashboard");
     if (!root) return;
-    const currentPage = ["overview", "surface", "market-data", "data-quality", "iv-analytics"].includes(document.body.dataset.page)
+    const currentPage = ["overview", "surface", "market-data", "data-quality", "iv-analytics", "volatility-smile"].includes(document.body.dataset.page)
         ? document.body.dataset.page : "surface";
     const defaults = {ticker: "XOM", collection: "20261210T062525Z"};
     const query = new URLSearchParams(window.location.search);
@@ -30,7 +30,7 @@
         <a data-page="market-data" href="/pages/market-data.html">Market Data Explorer</a>
         <a data-page="data-quality" href="/pages/data-quality.html">Data Quality</a>
         <a data-page="iv-analytics" href="/pages/iv-analytics.html">IV Analytics</a>
-        <span class="app-nav-disabled">Volatility Smile</span>
+        <a data-page="volatility-smile" href="/pages/volatility-smile.html">Volatility Smile</a>
         <span class="app-nav-disabled">Diagnostics</span>
       </nav>`;
     aside.querySelector(`[data-page="${currentPage}"]`).setAttribute("aria-current", "page");
