@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Implied Volatility Analytics | EnergyVolatility</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <script src="/js/plotly.min.js"></script>
+</head>
+<body data-page="iv-analytics">
+<main class="dashboard">
+  <header>
+    <div class="eyebrow">QUANTITATIVE RESEARCH / IMPLIED VOLATILITY</div>
+    <h1>Implied Volatility Analytics</h1>
+    <p>Explore persisted Black–Scholes implied-volatility observations before surface interpolation.</p>
+  </header>
+  <section class="controls" aria-label="Implied volatility dataset">
+    <div class="control"><label for="ticker">Underlying</label><select id="ticker">
+      <option>COP</option><option>CVX</option><option>MPC</option><option>PSX</option>
+      <option>VLO</option><option>WMB</option><option selected>XOM</option>
+    </select></div>
+    <div class="control"><label for="collection">Market collection</label><input id="collection" value="20261210T062525Z"></div>
+    <button id="loadIV" type="button">Load observations</button>
+  </section>
+  <div id="status" role="status" aria-live="polite">Loading persisted IV observations...</div>
+  <section class="controls" aria-label="Implied volatility filters">
+    <div class="control"><label for="expirationFilter">Expiration</label><select id="expirationFilter"><option value="">All expirations</option></select></div>
+    <div class="control"><label for="typeFilter">Option type</label><select id="typeFilter"><option value="">Calls and puts</option><option value="call">Calls</option><option value="put">Puts</option></select></div>
+    <div class="control"><label for="ivLimit">Display maximum IV</label><select id="ivLimit"><option value="">All observations</option><option value="1">100%</option><option value="2">200%</option><option value="5">500%</option></select></div>
+    <div class="control"><label for="xAxis">Skew horizontal axis</label><select id="xAxis"><option value="moneyness">Spot moneyness (K/S)</option><option value="strike">Strike price</option></select></div>
+  </section>
+  <section class="metrics" aria-label="Filtered implied volatility summary">
+    <article class="metric"><span>Visible observations</span><strong id="count">—</strong></article>
+    <article class="metric"><span>Mean IV</span><strong id="meanIV">—</strong></article>
+    <article class="metric"><span>Median IV</span><strong id="medianIV">—</strong></article>
+    <article class="metric"><span>Minimum / Maximum IV</span><strong id="rangeIV">—</strong></article>
+    <article class="metric"><span>Calls / Puts</span><strong id="callPut">—</strong></article>
+    <article class="metric"><span>Mean absolute pricing error</span><strong id="meanError">—</strong></article>
+  </section>
+  <div class="market-chart-grid">
+    <section class="panel"><h2>IV distribution</h2><div id="ivHistogram" class="iv-chart"></div></section>
+    <section class="panel"><h2>IV dispersion by expiration</h2><div id="ivBox" class="iv-chart"></div></section>
+    <section class="panel"><h2>Observed volatility skew</h2><div id="ivSkew" class="iv-chart"></div></section>
+    <section class="panel"><h2>IV term structure (median by expiration)</h2><div id="ivTerm" class="iv-chart"></div></section>
+    <section class="panel"><h2>Call / put IV distribution</h2><div id="ivTypes" class="iv-chart"></div></section>
+    <section class="panel"><h2>Absolute pricing error</h2><div id="ivErrors" class="iv-chart"></div></section>
+    <section class="panel"><h2>Market vs model price</h2><div id="ivParity" class="iv-chart"></div></section>
+    <section class="panel"><h2>IV vs time to maturity</h2><div id="ivTime" class="iv-chart"></div></section>
+  </div>
+  <section class="panel">
+    <div class="panel-heading"><h2>Filtered IV observations</h2><span id="tableSummary">—</span></div>
+    <div class="iv-table-scroll"><table class="market-table"><thead><tr>
+      <th>Contract</th><th>Expiration</th><th>Type</th><th>Strike</th><th>K/S</th><th>IV</th><th>Market price</th><th>Model price</th><th>Pricing error</th>
+    </tr></thead><tbody id="ivTableBody"></tbody></table></div>
+    <div class="market-pagination"><span class="market-mini-status">Persisted observations (20 rows per page)</span><div><button id="previousPage" type="button">Previous</button> <span id="pageLabel">1 / 1</span> <button id="nextPage" type="button">Next</button></div></div>
+    <p class="disclaimer">These are model-derived, numerically converged IV observations; they are not necessarily reliable prices. Filters are for visualization only and do not alter saved database records or interpolation eligibility. The term-structure chart uses an unadjusted median across strikes, not a constant-moneyness or ATM volatility curve. Black–Scholes is an approximation for American-style equity options.</p>
+  </section>
+  <footer>Persisted implied volatilities | Black–Scholes | PostgreSQL | Plotly.js</footer>
+</main>
+<script src="/js/navigation.js"></script>
+<script src="/js/iv-analytics.js"></script>
+</body>
+</html>

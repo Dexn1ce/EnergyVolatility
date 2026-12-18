@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volatility Smile | EnergyVolatility</title>
+<link rel="stylesheet" href="/css/dashboard.css"><link rel="stylesheet" href="/css/layout.css">
+<script src="/js/plotly.min.js"></script>
+</head>
+<body data-page="volatility-smile">
+<main class="dashboard">
+<header><div class="eyebrow">QUANTITATIVE RESEARCH / IMPLIED VOLATILITY</div>
+<h1>Volatility Smile &amp; Term Structure</h1>
+<p>Compare observed IV across expirations, moneyness, and option types.</p></header>
+<section class="controls">
+<div class="control"><label for="ticker">Underlying</label><select id="ticker"><option>COP</option><option>CVX</option><option>MPC</option><option>PSX</option><option>VLO</option><option>WMB</option><option selected>XOM</option></select></div>
+<div class="control"><label for="collection">Market collection</label><input id="collection" value="20261210T062525Z"></div>
+<div class="control"><label for="axis">Horizontal axis</label><select id="axis"><option value="moneyness">Spot moneyness K/S</option><option value="strike">Strike</option><option value="logForward">Log forward moneyness</option></select></div>
+<div class="control"><label for="optionType">Option type</label><select id="optionType"><option value="both">Both</option><option value="call">Calls</option><option value="put">Puts</option></select></div>
+<button id="refresh" type="button">Reload data</button>
+</section>
+<div id="status" role="status" aria-live="polite">Loading observations...</div>
+<section class="metrics">
+<article class="metric"><span>Available IV observations</span><strong id="total">—</strong></article>
+<article class="metric"><span>Available expirations</span><strong id="expirations">—</strong></article>
+<article class="metric"><span>Displayed observations</span><strong id="displayed">—</strong></article>
+<article class="metric"><span>Median displayed IV</span><strong id="median">—</strong></article>
+</section>
+<section class="panel"><div class="panel-heading"><h2>Observed volatility smiles</h2><span>Independent contracts, no fitting</span></div>
+<fieldset class="smile-expiries"><legend>Select expirations</legend><div id="expiryChoices" class="smile-expiry-choices"></div></fieldset>
+<div id="smileChartMain" class="smile-chart"></div>
+<p class="disclaimer">Each marker represents a persisted model-implied volatility from an individual option contract. We deliberately do not interpolate between sparse observations.</p></section>
+<div class="market-chart-grid">
+<section class="panel"><h2>Median observed IV by maturity</h2><div id="observedTermChart" class="smile-small-chart"></div>
+<p class="disclaimer">Median IV across available strikes per expiry; not constant moneyness or a true ATM curve.</p></section>
+<section class="panel"><h2>QLNet near-forward variance curve</h2><div id="curveChart" class="smile-small-chart"></div><p id="curveMessage" class="disclaimer">Approximate near-forward node selection; not arbitrage-free calibration.</p></section>
+</div>
+<section class="panel"><h2>Expiration coverage</h2><div class="overview-table-scroll"><table class="overview-table"><thead><tr><th>Expiration</th><th>Quotes</th><th>Calls</th><th>Puts</th><th>Median IV</th><th>Curve node strike</th><th>Curve node IV</th></tr></thead><tbody id="coverageBody"></tbody></table></div></section>
+<footer>Black–Scholes IV | QLNet BlackVarianceCurve | PostgreSQL</footer>
+</main>
+<script src="/js/navigation.js"></script><script src="/js/volatility-smile.js"></script>
+</body></html>
