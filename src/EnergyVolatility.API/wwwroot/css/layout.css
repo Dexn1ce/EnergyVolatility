@@ -81,3 +81,8 @@
 .smile-expiry-label { display: flex; gap: 7px; align-items: center; margin: 0; color: #e2e8f0; }
 .smile-expiry-label input { margin: 0; accent-color: #60a5fa; }
 @media (max-width: 700px) { .smile-chart { min-height: 410px; } .smile-small-chart { min-height: 320px; } }
+
+/* Phase 11.6: surface coverage and calendar diagnostics */
+.diagnostic-chart {width:100%;min-height:400px}
+.diagnostic-chart-wide {min-height:460px}
+@media(max-width:700px){.diagnostic-chart{min-height:320px}}
