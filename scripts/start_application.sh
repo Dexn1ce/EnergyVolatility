@@ -17,7 +17,8 @@ dotnet restore EnergyVolatility.sln \
 echo "Building solution..."
 
 dotnet build EnergyVolatility.sln \
-    --no-restore
+    --no-restore \
+    -p:EnableSourceControlManagerQueries=false
 
 echo "Applying database migrations..."
 
