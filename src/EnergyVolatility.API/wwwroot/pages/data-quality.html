@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Quality | EnergyVolatility</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <script src="/js/plotly.min.js"></script>
+</head>
+<body data-page="data-quality">
+<main class="dashboard">
+  <header>
+    <div class="eyebrow">QUANTITATIVE RESEARCH / QUALITY CONTROL</div>
+    <h1>Data Quality &amp; Preprocessing</h1>
+    <p>Trace raw market quotes through filtering and arbitrage-bound price validation.</p>
+  </header>
+  <section class="controls" aria-label="Data quality filters">
+    <div class="control"><label for="ticker">Underlying</label><select id="ticker">
+      <option value="">All underlyings</option><option>COP</option><option>CVX</option><option>MPC</option>
+      <option>PSX</option><option>VLO</option><option>WMB</option><option selected>XOM</option>
+    </select></div>
+    <div class="control"><label for="collection">Market collection</label>
+      <input id="collection" value="20261210T062525Z"></div>
+    <div class="control"><label for="preset">Filter preset</label>
+      <select id="preset"><option value="strict">Strict</option><option value="standard" selected>Standard</option><option value="exploratory">Exploratory</option></select></div>
+    <button id="refreshQuality" type="button">Analyze data quality</button>
+  </section>
+  <div id="status" role="status" aria-live="polite">Loading quality metrics...</div>
+  <section class="metrics" aria-label="Data processing summary">
+    <article class="metric"><span>Raw quotes</span><strong id="rawQuotes">—</strong></article>
+    <article class="metric"><span>Passed preprocessing</span><strong id="preprocessedQuotes">—</strong></article>
+    <article class="metric"><span>Price-valid quotes</span><strong id="validQuotes">—</strong></article>
+    <article class="metric"><span>Overall acceptance</span><strong id="acceptanceRate">—</strong></article>
+    <article class="metric"><span>Valid OTM quotes</span><strong id="otmQuotes">—</strong></article>
+    <article class="metric"><span>Price-invalid quotes</span><strong id="invalidQuotes">—</strong></article>
+  </section>
+  <section class="panel"><div class="panel-heading"><h2>Processing funnel</h2><span>Sequential quote counts</span></div>
+    <div id="funnelChart" class="quality-chart"></div>
+    <p class="disclaimer">Passed preprocessing is a subset of raw quotes. Price-valid is a subset of passed preprocessing. These counts are not equivalent to a fresh implied-volatility solver run.</p>
+  </section>
+  <div class="market-chart-grid">
+    <section class="panel"><h2>Preprocessing rejection reasons</h2><div id="rejectionChart" class="quality-chart"></div></section>
+    <section class="panel"><h2>Price-validation outcomes</h2><div id="validationChart" class="quality-chart"></div></section>
+    <section class="panel"><h2>Bid-ask feasibility</h2><div id="feasibilityChart" class="quality-chart"></div></section>
+    <section class="panel"><h2>Valid quotes by expiration</h2><div id="maturityChart" class="quality-chart"></div></section>
+  </div>
+  <section class="panel"><div class="panel-heading"><h2>Compare filtering presets</h2><span>Same underlying and collection</span></div>
+    <div id="presetChart" class="quality-chart"></div>
+    <div class="quality-scroll"><table class="overview-table"><thead><tr><th>Preset</th><th>Raw quotes</th><th>Passed preprocessing</th><th>Price-valid</th><th>Price-invalid</th><th>Acceptance</th></tr></thead><tbody id="presetBody"></tbody></table></div>
+    <p class="disclaimer">Changing a preset recomputes the preprocessing and validation report on request; it does not overwrite the persisted standard implied volatilities used by the other dashboards.</p>
+  </section>
+  <section class="panel"><h2>Examples of rejected and invalid quotes</h2>
+    <div class="quality-scroll"><table class="overview-table"><thead><tr><th>Stage</th><th>Contract</th><th>Expiration</th><th>Strike</th><th>Reason</th></tr></thead><tbody id="sampleBody"></tbody></table></div>
+    <p class="disclaimer">Each API provides only a small sample of its rejected or invalid quotes. These rows are illustrative examples, not a complete downloadable rejection report.</p>
+  </section>
+  <footer>QuoteFilter | MarketPriceValidator | PostgreSQL | ASP.NET Core</footer>
+</main>
+<script src="/js/navigation.js"></script>
+<script src="/js/data-quality.js"></script>
+</body>
+</html>
