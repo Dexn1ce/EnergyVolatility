@@ -73,6 +73,9 @@ builder.Services.AddScoped<BlackVarianceCurveService>();
 
 builder.Services.AddScoped<BlackVarianceSurfaceService>();
 
+
+builder.Services.AddScoped<ImpliedVolatilityObservationService>();
+
 var app = builder.Build();
 
 // Database migration command.
@@ -636,6 +639,33 @@ app.MapGet("/api/volatility-surface/{collectionId}/{ticker}",
             Error = exception.Message
         });
     }
+});
+
+
+app.MapGet(
+    "/api/implied-volatility-observations/{collectionId}/{ticker}",
+    async (
+        string collectionId,
+        string ticker,
+        ImpliedVolatilityObservationService service,
+        CancellationToken cancellationToken) =>
+{
+    var result = await service.GetAsync(
+        collectionId,
+        ticker,
+        cancellationToken);
+
+    if (result is null)
+    {
+        return Results.NotFound(new
+        {
+            Error = "No converged implied volatility observations found.",
+            CollectionId = collectionId,
+            Ticker = ticker.Trim().ToUpperInvariant()
+        });
+    }
+
+    return Results.Ok(result);
 });
 
 app.Run();
