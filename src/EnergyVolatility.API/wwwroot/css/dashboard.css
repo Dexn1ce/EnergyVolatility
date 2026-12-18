@@ -223,3 +223,26 @@ footer {
         font-size: 20px;
     }
 }
+
+/* Visualization mode controls */
+
+#visualizationMode {
+    min-width: 230px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+select:disabled,
+input:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 700px) {
+    #visualizationMode {
+        min-width: 0;
+        width: 100%;
+    }
+}
